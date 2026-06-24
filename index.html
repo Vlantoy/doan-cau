@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đoán Câu Tiếng Việt</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>🔤 Đoán Câu Tiếng Việt</h1>
+    <div class="badge" id="adminBadge" hidden>ADMIN</div>
+  </header>
+
+  <!-- MÀN HÌNH CHÍNH -->
+  <section id="home" class="screen home-screen">
+    <p class="intro">Một câu bị xáo trộn ký tự. Đoán từng từ — đúng mới qua từ tiếp theo. Hết câu là thắng!</p>
+    <button class="primary btn-start" id="btnStart">Bắt đầu chơi</button>
+  </section>
+
+  <!-- MÀN HÌNH GAME -->
+  <section id="game" class="screen" hidden>
+    <div class="topbar">
+      <div class="timer">⏱️ <span id="timer">00:00</span></div>
+    </div>
+
+    <div class="solved" id="solved"></div>
+
+    <div class="scramble-label">Chuỗi ký tự bị xáo trộn (mỗi từ cách nhau một khoảng):</div>
+    <div class="scramble" id="scramble"></div>
+
+    <form id="guessForm" autocomplete="off">
+      <input type="text" id="guessInput" placeholder="Nhập từ bạn đoán..." autofocus>
+      <button class="primary" type="submit">Đoán</button>
+    </form>
+    <div class="feedback" id="feedback"></div>
+    <div class="wrong-list" id="wrongList"></div>
+    <button class="link" id="btnQuit">Thoát về trang chủ</button>
+  </section>
+
+  <!-- MÀN HÌNH THẮNG -->
+  <section id="win" class="screen" hidden>
+    <h2>🎉 Chúc mừng, bạn đã thắng!</h2>
+    <p class="win-sentence" id="winSentence"></p>
+    <p>Thời gian: <strong id="winTime"></strong></p>
+    <button class="primary" id="btnPlayAgain">Chơi câu khác</button>
+    <button class="link" id="btnHome">Về trang chủ</button>
+  </section>
+
+  <!-- MÀN HÌNH ADMIN -->
+  <section id="admin" class="screen" hidden>
+    <h2>🛠️ Quản trị câu hỏi</h2>
+    <div class="admin-tools">
+      <input type="text" id="adminSearch" placeholder="Tìm câu...">
+      <button class="primary" id="btnAdd">+ Thêm câu</button>
+      <button class="link" id="btnReset">Khôi phục dữ liệu gốc</button>
+      <button class="link" id="btnExitAdmin">Đóng</button>
+    </div>
+    <div class="count">Tổng: <span id="adminCount">0</span> câu (chỉ hiện 100 đầu khớp)</div>
+    <div class="admin-list" id="adminList"></div>
+  </section>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
