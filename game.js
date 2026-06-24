@@ -306,6 +306,13 @@ function bind() {
   $('btnReset').onclick = resetData;
   $('btnExitAdmin').onclick = () => { $('adminBadge').hidden = true; show('home'); };
   $('adminSearch').oninput = () => renderAdmin();
+  document.querySelectorAll('.diff-btn').forEach(btn => {
+    btn.onclick = () => {
+      difficulty = btn.dataset.diff;
+      document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    };
+  });
 }
 
 (async function init() {
