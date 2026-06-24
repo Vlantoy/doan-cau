@@ -16,6 +16,22 @@
   <!-- MÀN HÌNH CHÍNH -->
   <section id="home" class="screen home-screen">
     <p class="intro">Một câu bị xáo trộn ký tự. Đoán từng từ — đúng mới qua từ tiếp theo. Hết câu là thắng!</p>
+    <div class="howto">
+      <h3>Cách chơi</h3>
+      <ol>
+        <li>Toàn bộ ký tự của câu được trộn lẫn và hiện ra ngay từ đầu.</li>
+        <li>Đoán lần lượt từng từ theo thứ tự trong câu, gõ từ rồi bấm <strong>Đoán</strong>.</li>
+        <li>Đoán đúng: ký tự của từ đó biến mất khỏi mớ chung, từ hiện lên hàng <span class="hl-ok">câu đã giải</span> phía trên.</li>
+        <li>Đoán sai: từ sai hiện <span class="hl-bad">màu đỏ</span> ở dưới, bạn đoán lại chính từ đó (chưa qua từ mới).</li>
+        <li>Giải hết các từ là <strong>thắng</strong> — thời gian được tính từ lúc vào trận.</li>
+      </ol>
+    </div>
+    <div class="difficulty">
+      <span class="diff-label">Độ khó:</span>
+      <button class="diff-btn active" data-diff="easy">Dễ (≤4 từ)</button>
+      <button class="diff-btn" data-diff="medium">Trung bình (5-8 từ)</button>
+      <button class="diff-btn" data-diff="hard">Khó (9+ từ)</button>
+    </div>
     <button class="primary btn-start" id="btnStart">Bắt đầu chơi</button>
   </section>
 

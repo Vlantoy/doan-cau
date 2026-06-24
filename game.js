@@ -66,12 +66,32 @@ function shuffleArray(arr) {
   return arr;
 }
 
+let difficulty = 'easy'; // 'easy' (<=4 tu), 'medium' (5-8), 'hard' (dung 9)
+
+function wordCount(text) {
+  return text.trim().split(/\s+/).length;
+}
+
+function filteredSentences() {
+  return sentences.filter(s => {
+    const n = wordCount(s.text);
+    if (difficulty === 'easy') return n <= 4;
+    if (difficulty === 'medium') return n >= 5 && n <= 8;
+    return n === 9; // hard: dung 9 tu
+  });
+}
+
 function startGame() {
   if (sentences.length === 0) {
     alert('Chưa có câu nào trong cơ sở dữ liệu!');
     return;
   }
-  current = sentences[Math.floor(Math.random() * sentences.length)];
+  const pool = filteredSentences();
+  if (pool.length === 0) {
+    alert('Không có câu nào ở độ khó này. Hãy chọn độ khó khác hoặc thêm câu trong admin.');
+    return;
+  }
+  current = pool[Math.floor(Math.random() * pool.length)];
   words = current.text.trim().split(/\s+/);
   wordIdx = 0;
   wrongGuesses = [];
