@@ -50,6 +50,21 @@ cau_co_dinh = [
     "Bạn bè cùng nhau vượt khó khăn",
 ]
 
+# Câu ngắn (2-4 từ) cho độ khó Dễ
+cau_ngan = [
+    "Trời mưa rồi", "Mặt trời mọc", "Gió thổi mạnh", "Chim đang hót",
+    "Hoa nở rồi", "Em yêu mẹ", "Bé đi học", "Mèo bắt chuột",
+    "Cá bơi tung tăng", "Nắng vàng rực rỡ", "Trăng tròn vành vạnh",
+    "Lá vàng rơi rụng", "Sông chảy hiền hòa", "Núi cao chót vót",
+    "Biển xanh bao la", "Cây cao bóng mát", "Gà gáy ó o",
+    "Trẻ em vui chơi", "Bà kể chuyện", "Ông trồng cây",
+    "Mẹ nấu cơm", "Cha đọc báo", "Chị quét nhà", "Anh học bài",
+    "Bạn bè thân thiết", "Quê hương yêu dấu", "Mùa xuân ấm áp",
+    "Mùa hè oi ả", "Mùa thu mát mẻ", "Mùa đông lạnh giá",
+    "Học hành chăm chỉ", "Lao động vinh quang", "Nước chảy đá mòn",
+    "Sách rất bổ ích", "Có công mài sắt", "Chăm làm mau giỏi",
+]
+
 def hop_le(s):
     tu = s.split()
     return 0 < len(tu) < 10
@@ -57,7 +72,7 @@ def hop_le(s):
 seen = set()
 out = []
 
-for c in cau_co_dinh:
+for c in cau_co_dinh + cau_ngan:
     if hop_le(c) and c.lower() not in seen:
         seen.add(c.lower())
         out.append(c)

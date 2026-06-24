@@ -4,20 +4,27 @@ let sentences = [];      // [{id, text}]
 let defaultData = [];    // dữ liệu gốc từ sentences.json (để reset)
 
 // ----- Tải dữ liệu -----
+const LS_VER = 'doancau_ver';
+const DATA_VERSION = 3; // tăng khi sentences.json đổi -> client tự nạp lại
+
 async function loadData() {
-  const saved = localStorage.getItem(LS_KEY);
-  // luôn nạp bản gốc để phục vụ nút reset
   try {
     const res = await fetch('sentences.json');
     defaultData = await res.json();
   } catch (e) {
     defaultData = [];
   }
+  const saved = localStorage.getItem(LS_KEY);
+  const savedVer = parseInt(localStorage.getItem(LS_VER) || '0', 10);
+  let cached = null;
   if (saved) {
-    try { sentences = JSON.parse(saved); }
-    catch (e) { sentences = defaultData.slice(); }
+    try { cached = JSON.parse(saved); } catch (e) { cached = null; }
+  }
+  if (Array.isArray(cached) && cached.length > 0 && savedVer >= DATA_VERSION) {
+    sentences = cached;
   } else {
     sentences = defaultData.slice();
+    localStorage.setItem(LS_VER, String(DATA_VERSION));
     persist();
   }
 }
